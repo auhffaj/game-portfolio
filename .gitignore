@@ -35,6 +35,7 @@ yarn-error.log*
 
 # Cache
 .cache/
+.npm-cache/
 *.tsbuildinfo
 
 # Local worktrees
