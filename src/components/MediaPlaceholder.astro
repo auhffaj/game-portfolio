@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  genre: string;
+  cover?: string;
+}
+
+const { title, genre, cover } = Astro.props;
+const initials = title
+  .split(/\s+/)
+  .map((word) => word[0])
+  .join('')
+  .slice(0, 3)
+  .toUpperCase();
+---
+<div class="media-placeholder">
+  {cover ? (
+    <img src={cover} alt={`${title} 项目封面`} loading="lazy" />
+  ) : (
+    <div class="placeholder-core" aria-label={`${title} 占位封面`}>
+      <span class="placeholder-initials">{initials}</span>
+      <span class="placeholder-genre">{genre}</span>
+    </div>
+  )}
+</div>

@@ -1,0 +1,14 @@
+---
+interface Props {
+  status: 'prototype' | 'in-development' | 'paused' | 'released';
+}
+
+const { status } = Astro.props;
+const labels = {
+  prototype: '原型验证',
+  'in-development': '开发中',
+  paused: '暂停整理',
+  released: '已发布'
+};
+---
+<span class={`status-badge status-${status}`}>{labels[status]}</span>
