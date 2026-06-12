@@ -4,7 +4,7 @@ status: "in-development"
 genre: "Action Platformer"
 engine: "Unity"
 period: "2025 - Now"
-pitch: "在坍塌城市中高速移动、连段战斗、寻找下一条生路。"
+pitch: "高速移动、短兵战斗和坍塌城市探索交织在一起。"
 featured: true
 priority: 1
 tags: ["Action", "Platformer", "Movement", "Combat"]
