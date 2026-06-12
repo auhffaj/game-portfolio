@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import MediaPlaceholder from './MediaPlaceholder.astro';
+import StatusBadge from './StatusBadge.astro';
+import TagList from './TagList.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  compact?: boolean;
+}
+
+const { project, compact = false } = Astro.props;
+const { title, status, genre, engine, period, pitch, tags, cover } = project.data;
+---
+<a class={`project-card card ${compact ? 'project-card-compact' : ''}`} href={`/projects/${project.id}/`}>
+  <MediaPlaceholder title={title} genre={genre} cover={cover} />
+  <div class="project-card-body">
+    <div class="project-card-topline">
+      <StatusBadge status={status} />
+      <span>{engine}</span>
+    </div>
+    <h3>{title}</h3>
+    <p>{pitch}</p>
+    <div class="project-meta">
+      <span>{genre}</span>
+      <span>{period}</span>
+    </div>
+    <TagList tags={tags} />
+  </div>
+</a>

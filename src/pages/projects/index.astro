@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.priority - b.data.priority);
+---
+<BaseLayout title="作品" description="浏览开发中的游戏项目、原型和系统实验。">
+  <section class="section page-hero">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Works Archive</p>
+        <h1>作品档案</h1>
+      </div>
+      <p>
+        这里收集正在开发、暂停整理或处于原型阶段的游戏项目。每个条目都从 Markdown 自动生成，方便持续补充开发记录和素材。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="project-grid project-grid-wide">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+</BaseLayout>

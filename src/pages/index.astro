@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import MediaPlaceholder from '../components/MediaPlaceholder.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import TagList from '../components/TagList.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.priority - b.data.priority);
+const featured = projects.find((project) => project.data.featured) ?? projects[0];
+const selectedProjects = projects.slice(0, 3);
+---
+<BaseLayout title="个人游戏作品集" description="展示开发中的动作、平台、Roguelike 与冒险游戏项目。">
+  <section class="hero section">
+    <div class="hero-copy">
+      <p class="eyebrow">Independent Game Developer</p>
+      <h1>我在制作快节奏、带有探索感的动作游戏原型。</h1>
+      <p>
+        这里收集我的开发中项目、系统实验和关卡原型。它们还在生长，但已经能展示我对手感、战斗循环和冒险节奏的判断。
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="/projects/">浏览全部作品</a>
+        <a class="button secondary" href="/about/">了解创作者</a>
+      </div>
+    </div>
+    <a class="featured-panel card" href={`/projects/${featured.id}/`}>
+      <MediaPlaceholder title={featured.data.title} genre={featured.data.genre} cover={featured.data.cover} />
+      <div class="featured-body">
+        <div class="project-card-topline">
+          <StatusBadge status={featured.data.status} />
+          <span>{featured.data.engine}</span>
+        </div>
+        <h2>{featured.data.title}</h2>
+        <p>{featured.data.pitch}</p>
+        <TagList tags={featured.data.tags} />
+      </div>
+    </a>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Selected Works</p>
+        <h2>精选开发中项目</h2>
+      </div>
+      <p>优先展示最能代表动作、移动、探索和系统设计方向的项目。</p>
+    </div>
+    <div class="project-grid">
+      {selectedProjects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="section archive-strip">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Archive</p>
+        <h2>全部作品档案</h2>
+      </div>
+      <a class="button secondary" href="/projects/">进入作品页</a>
+    </div>
+    <div class="archive-list">
+      {projects.map((project) => (
+        <a class="archive-row" href={`/projects/${project.id}/`}>
+          <span>{project.data.title}</span>
+          <span>{project.data.genre}</span>
+          <span>{project.data.engine}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section about-cta card">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>关注动作手感、可读战斗和探索结构。</h2>
+    </div>
+    <p>
+      我把作品集当成开发现场的整理台：记录项目目标、系统尝试、技术实现和下一步计划。你可以从这里快速理解我的创作方向。
+    </p>
+    <a class="button" href="/about/">查看关于我</a>
+  </section>
+</BaseLayout>
