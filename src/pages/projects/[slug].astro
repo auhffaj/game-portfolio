@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MediaPlaceholder from '../../components/MediaPlaceholder.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import TagList from '../../components/TagList.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project }
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, status, genre, engine, period, pitch, tags, cover, links } = project.data;
+const linkEntries = Object.entries(links ?? {}).filter(([, href]) => href);
+const linkLabels: Record<string, string> = {
+  demo: '试玩',
+  video: '视频',
+  repo: '仓库',
+  store: '商店页',
+  article: '文章'
+};
+---
+<BaseLayout title={title} description={pitch}>
+  <article class="project-detail">
+    <header class="detail-hero section">
+      <div class="detail-copy">
+        <p class="eyebrow">Project Detail</p>
+        <h1>{title}</h1>
+        <p>{pitch}</p>
+        <div class="detail-meta">
+          <StatusBadge status={status} />
+          <span>{genre}</span>
+          <span>{engine}</span>
+          <span>{period}</span>
+        </div>
+        <TagList tags={tags} />
+      </div>
+      <MediaPlaceholder title={title} genre={genre} cover={cover} />
+    </header>
+
+    {linkEntries.length > 0 && (
+      <section class="section link-panel card">
+        <h2>项目链接</h2>
+        <div class="link-list">
+          {linkEntries.map(([key, href]) => (
+            <a class="button secondary" href={href as string} target="_blank" rel="noreferrer">
+              {linkLabels[key] ?? key}
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="section prose detail-content">
+      <Content />
+    </section>
+  </article>
+</BaseLayout>

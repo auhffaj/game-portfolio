@@ -402,9 +402,105 @@ img {
   color: #c5d3cf;
 }
 
+.detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
+  gap: 32px;
+  align-items: center;
+}
+
+.detail-copy h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 1;
+}
+
+.detail-copy > p:not(.eyebrow) {
+  max-width: 640px;
+  color: #c5d3cf;
+  font-size: 1.08rem;
+}
+
+.detail-meta,
+.link-list,
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.detail-meta {
+  margin: 20px 0;
+  color: var(--muted);
+}
+
+.link-panel {
+  max-width: 760px;
+  padding: 22px;
+}
+
+.link-panel h2 {
+  margin: 0 0 14px;
+}
+
+.detail-content {
+  padding-bottom: 24px;
+}
+
+.devlog-list {
+  display: grid;
+  gap: 16px;
+}
+
+.devlog-entry,
+.empty-state,
+.about-block,
+.contact-panel {
+  padding: 24px;
+}
+
+.devlog-entry time {
+  color: var(--amber);
+  font-size: 0.88rem;
+}
+
+.devlog-entry h2,
+.empty-state h2,
+.about-block h2,
+.contact-panel h2 {
+  margin: 8px 0 10px;
+}
+
+.devlog-entry p,
+.empty-state p,
+.about-block p,
+.contact-panel p {
+  color: #c5d3cf;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+}
+
 @media (max-width: 900px) {
   .hero,
-  .about-cta {
+  .about-cta,
+  .detail-hero,
+  .contact-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid {
     grid-template-columns: 1fr;
   }
 

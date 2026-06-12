@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TagList from '../../components/TagList.astro';
+
+const entries = (await getCollection('devlog')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const formatter = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium' });
+---
+<BaseLayout title="开发日志" description="记录游戏项目开发过程、原型整理和作品集更新。">
+  <section class="section page-hero">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Devlog</p>
+        <h1>开发日志</h1>
+      </div>
+      <p>这里会整理项目阶段记录、系统实验和作品集更新。它不是发布公告，而是开发过程的索引。</p>
+    </div>
+  </section>
+
+  <section class="section devlog-list">
+    {entries.length > 0 ? (
+      entries.map((entry) => (
+        <article class="devlog-entry card">
+          <time datetime={entry.data.date.toISOString()}>{formatter.format(entry.data.date)}</time>
+          <h2>{entry.data.title}</h2>
+          <p>{entry.data.summary}</p>
+          <TagList tags={entry.data.tags} />
+        </article>
+      ))
+    ) : (
+      <div class="empty-state card">
+        <h2>开发日志还在整理中</h2>
+        <p>你可以先浏览作品档案，查看当前项目方向和系统实验。</p>
+        <a class="button" href="/projects/">浏览作品</a>
+      </div>
+    )}
+  </section>
+</BaseLayout>
